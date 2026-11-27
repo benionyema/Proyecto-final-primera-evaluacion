@@ -20,6 +20,10 @@ export const theme = {
     lg: '24px',
     xl: '32px',
   },
+    layout: {
+    navbarHeight: '60px',
+    sidebarWidth: '220px',
+  },
   radius: {
     sm: '4px',
     md: '8px',

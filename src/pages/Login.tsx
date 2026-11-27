@@ -91,7 +91,7 @@ export default function Login() {
   return (
     <Pagina>
       <Contenedor>
-        <Titulo>UFC App</Titulo>
+        <Titulo>UFC Manager</Titulo>
         <form onSubmit={handleSubmit} noValidate>
           {errorGeneral && <FormError role="alert">{errorGeneral}</FormError>}
 

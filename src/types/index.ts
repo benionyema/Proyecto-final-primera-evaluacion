@@ -31,7 +31,7 @@ export interface Luchador {
   peleas: Pelea[];
   createdAt: string;
   updatedAt: string;
-  creadoPor?: string;
+  creadoPor?: CreadorRef | string | null;
 }
 
 /** Lo que enviamos al crear/editar: sin _id ni fechas automáticas */
@@ -48,6 +48,12 @@ export interface Usuario {
   nombre: string;
   email: string;
   avatar?: string; // opcional: si no existe, usaremos uno por defecto
+  rol: 'user' | 'admin';
+}
+
+export interface CreadorRef {
+  _id: string;
+  nombre: string;
 }
 
 export interface LoginResponse {

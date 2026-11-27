@@ -72,10 +72,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const logout = useCallback(() => {
+    if (token) {
+      apiFetch('/auth/logout', { method: 'POST', token }).catch(() => { });
+    }
     localStorage.removeItem(TOKEN_KEY);
     setToken(null);
     setUsuario(null);
-  }, []);
+  }, [token]);
 
   const value = useMemo<AuthContextValue>(
     () => ({
