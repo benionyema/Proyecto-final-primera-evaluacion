@@ -31,7 +31,6 @@ interface ErroresLogin {
   password?: string;
 }
 
-// Validación en el cliente: es una función pura, no necesita useEffect
 function validarLogin(email: string, password: string): ErroresLogin {
   const errores: ErroresLogin = {};
   if (!email.trim()) errores.email = 'El email es obligatorio';
@@ -53,14 +52,14 @@ export default function Login() {
 
   const destino = (location.state as { from?: string } | null)?.from ?? '/';
 
-  // Si ya hay sesión, no tiene sentido ver el login
+  
   if (!comprobandoSesion && estaAutenticado) {
     return <Navigate to={destino} replace />;
   }
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (enviando) return; // evita envíos duplicados
+    if (enviando) return;
 
     const erroresCliente = validarLogin(email, password);
     setErrores(erroresCliente);
@@ -73,14 +72,14 @@ export default function Login() {
       navigate(destino, { replace: true });
     } catch (error) {
       if (error instanceof ApiError && error.status === 400 && error.errores.length > 0) {
-        // Errores de validación del servidor, cada uno bajo su campo
+        
         const porCampo: ErroresLogin = {};
         for (const { campo, mensaje } of error.errores) {
           if (campo === 'email' || campo === 'password') porCampo[campo] = mensaje;
         }
         setErrores(porCampo);
       } else if (error instanceof ApiError) {
-        setErrorGeneral(error.message); // 401, 429, sin conexión...
+        setErrorGeneral(error.message);
       } else {
         setErrorGeneral('Ha ocurrido un error inesperado');
       }

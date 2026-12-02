@@ -1,4 +1,6 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
+import { useApi } from '../hooks/useApi';
+import ConfirmDialog from '../components/ConfirmDialog';
 import { useDebounce } from '../hooks/useDebounce';
 import { useGet } from '../hooks/useGet';
 import LuchadoresTabla from '../components/LuchadoresTabla';
@@ -11,13 +13,9 @@ import {
 const POR_PAGINA = 10;
 
 export default function Luchadores() {
-  // 1. Lo que el usuario escribe (cambia en cada pulsación)
   const [texto, setTexto] = useState('');
-  // 2. El término "aplicado": solo cambia 400 ms después de la última pulsación
   const buscar = useDebounce(texto.trim(), 400);
 
-  // Página: se guarda junto al término para el que se eligió. Si el término
-  // cambia, la página vuelve a 1 SIN useEffect (es un valor derivado).
   const [paginaElegida, setPaginaElegida] = useState({ termino: '', numero: 1 });
   const pagina = paginaElegida.termino === buscar ? paginaElegida.numero : 1;
 
@@ -35,9 +33,30 @@ export default function Luchadores() {
     setPaginaElegida({ termino: buscar, numero });
   }
 
+  const { del, loading: borrando } = useApi();
+  const [aBorrar, setABorrar] = useState<Luchador | null>(null);
+  const [errorBorrado, setErrorBorrado] = useState<string | null>(null);
+
+  const cancelarBorrado = useCallback(() => {
+    setABorrar(null);
+    setErrorBorrado(null);
+  }, []);
+
   function handleBorrar(luchador: Luchador) {
-    // Se completa en el Paso 9 (diálogo de confirmación + DELETE)
-    console.log('Borrar pendiente:', luchador.nombre);
+    setErrorBorrado(null);
+    setABorrar(luchador);
+  }
+
+  async function confirmarBorrado() {
+    if (!aBorrar) return;
+    try {
+      await del(`/luchadores/${aBorrar._id}`);
+      setABorrar(null);
+      if (luchadores.length === 1 && pagina > 1) irAPagina(pagina - 1);
+      else refetch();
+    } catch (err) {
+      setErrorBorrado(err instanceof Error ? err.message : 'No se pudo eliminar');
+    }
   }
 
   const hayBusqueda = buscar !== '';
@@ -108,6 +127,16 @@ export default function Luchadores() {
             </>
           )}
         </>
+      )}
+      {aBorrar && (
+        <ConfirmDialog
+          titulo="¿Eliminar luchador?"
+          mensaje={`Se eliminará a «${aBorrar.nombre}» junto con sus peleas. Esta acción no se puede deshacer.`}
+          cargando={borrando}
+          error={errorBorrado}
+          onConfirmar={confirmarBorrado}
+          onCancelar={cancelarBorrado}
+        />
       )}
     </div>
   );
