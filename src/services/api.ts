@@ -3,13 +3,11 @@
 const API_URL: string =
   import.meta.env.VITE_API_URL ?? 'http://localhost:3000';
 
-/** Un error de un campo concreto, tal como lo envía el backend */
 export interface ErrorCampo {
   campo: string;
   mensaje: string;
 }
 
-/** Error propio: lleva el código HTTP y los errores por campo (si los hay) */
 export class ApiError extends Error {
   status: number;
   errores: ErrorCampo[];
@@ -22,7 +20,6 @@ export class ApiError extends Error {
   }
 }
 
-/** Devuelve true si el error es una cancelación voluntaria (AbortController) */
 export function esAbortError(error: unknown): boolean {
   return error instanceof DOMException && error.name === 'AbortError';
 }
@@ -36,10 +33,9 @@ interface Opciones {
   signal?: AbortSignal;
 }
 
-/** Resultado de una petición que además necesita cabeceras (listados) */
 export interface RespuestaConCabeceras<T> {
   datos: T;
-  total: number | null; // viene de la cabecera X-Total-Count
+  total: number | null;
 }
 
 async function peticion(
@@ -59,7 +55,6 @@ async function peticion(
       signal,
     });
   } catch (error) {
-    // Cancelar a propósito no es un fallo: dejamos pasar el error original
     if (esAbortError(error)) throw error;
     throw new ApiError('No se pudo conectar con el servidor', 0);
   }
@@ -72,7 +67,6 @@ async function peticion(
       mensaje = data.msg ?? mensaje;
       if (Array.isArray(data.errores)) errores = data.errores;
     } catch {
-      // la respuesta no era JSON; nos quedamos con el mensaje genérico
     }
     throw new ApiError(mensaje, response.status, errores);
   }
@@ -80,7 +74,6 @@ async function peticion(
   return response;
 }
 
-/** Petición normal: devuelve directamente los datos */
 export async function apiFetch<T>(
   path: string,
   opciones: Opciones = {}
@@ -90,7 +83,6 @@ export async function apiFetch<T>(
   return response.json() as Promise<T>;
 }
 
-/** Petición para listados: devuelve los datos y el total de elementos */
 export async function apiFetchConTotal<T>(
   path: string,
   opciones: Opciones = {}

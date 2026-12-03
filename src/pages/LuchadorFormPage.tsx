@@ -5,7 +5,7 @@ import { useAuth } from '../hooks/useAuth';
 import { useGet } from '../hooks/useGet';
 import type { Luchador, LuchadorInput } from '../types';
 import { puedeModificarLuchador } from '../utils/permisos';
-import { Aviso, EnlaceVolver, FormError, Titulo } from '../components/ui';
+import { Aviso, FormError, Titulo } from '../components/ui';
 
 export default function LuchadorFormPage() {
   const { id } = useParams<{ id: string }>();
@@ -31,12 +31,9 @@ export default function LuchadorFormPage() {
     navigate('/luchadores'); // solo llegamos aquí si el servidor dijo OK
   }
 
-  const volver = <EnlaceVolver to="/luchadores">← Volver al listado</EnlaceVolver>;
-
   if (esEdicion && error) {
     return (
       <div>
-        {volver}
         <FormError role="alert">{error}</FormError>
       </div>
     );
@@ -47,7 +44,6 @@ export default function LuchadorFormPage() {
   if (luchador && !puedeModificarLuchador(luchador, usuario)) {
     return (
       <div>
-        {volver}
         <Aviso>No tienes permiso para editar este luchador.</Aviso>
       </div>
     );
@@ -55,7 +51,6 @@ export default function LuchadorFormPage() {
 
   return (
     <div>
-      {volver}
       <Titulo style={{ marginBottom: 16 }}>
         {esEdicion ? 'Editar luchador' : 'Nuevo luchador'}
       </Titulo>

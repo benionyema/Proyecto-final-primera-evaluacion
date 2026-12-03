@@ -1,6 +1,6 @@
 export const theme = {
   colors: {
-    primary: '#d20a0a',      // rojo UFC
+    primary: '#d20a0a',     
     primaryDark: '#a00808',
     secondary: '#1f2937',
     background: '#f3f4f6',

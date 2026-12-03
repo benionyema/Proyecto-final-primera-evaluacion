@@ -29,12 +29,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     localStorage.getItem(TOKEN_KEY)
   );
   const [usuario, setUsuario] = useState<Usuario | null>(null);
-  // Si hay un token guardado, hay que comprobarlo antes de decidir nada
+  
   const [comprobandoSesion, setComprobandoSesion] = useState<boolean>(
     () => localStorage.getItem(TOKEN_KEY) !== null
   );
 
-  // Al cargar la app: si hay token guardado, pedimos el usuario al servidor
   useEffect(() => {
     const guardado = localStorage.getItem(TOKEN_KEY);
     if (!guardado) return;
@@ -50,14 +49,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setComprobandoSesion(false);
       })
       .catch((error) => {
-        if (controller.signal.aborted) return; // limpieza, no es un fallo real
+        if (controller.signal.aborted) return;
         console.error('Sesión no válida:', error);
         localStorage.removeItem(TOKEN_KEY);
         setToken(null);
         setComprobandoSesion(false);
       });
 
-    // Limpieza: si el componente se desmonta, cancelamos la petición
     return () => controller.abort();
   }, []);
 
@@ -66,7 +64,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       method: 'POST',
       body: { email, password },
     });
-    localStorage.setItem(TOKEN_KEY, datos.token); // solo el token, nunca la contraseña
+    localStorage.setItem(TOKEN_KEY, datos.token);
     setToken(datos.token);
     setUsuario(datos.usuario);
   }, []);

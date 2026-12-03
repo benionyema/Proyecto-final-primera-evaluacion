@@ -20,7 +20,7 @@ export function useApi() {
           err instanceof ApiError ? err : new ApiError('Error inesperado', 0);
         if (apiError.status === 401) logout();
         setError(apiError);
-        throw apiError; // el componente decide qué mostrar (por campo, etc.)
+        throw apiError;
       } finally {
         setLoading(false);
       }

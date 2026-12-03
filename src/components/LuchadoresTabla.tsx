@@ -46,16 +46,21 @@ export default function LuchadoresTabla({ luchadores, cargando, onBorrar }: Prop
               </Td>
               <Td>{nombreCreador(l)}</Td>
               <Td>
-                {puedeModificarLuchador(l, usuario) && (
-                  <Acciones>
-                    <EnlaceBoton to={`/luchadores/${l._id}/editar`} $variant="secondary">
-                      Editar
-                    </EnlaceBoton>
-                    <Button $variant="danger" onClick={() => onBorrar(l)}>
-                      Borrar
-                    </Button>
-                  </Acciones>
-                )}
+                <Acciones>
+                  <EnlaceBoton to={`/peleas?luchador=${l._id}`} $variant="secondary">
+                    Peleas
+                  </EnlaceBoton>
+                  {puedeModificarLuchador(l, usuario) && (
+                    <>
+                      <EnlaceBoton to={`/luchadores/${l._id}/editar`} $variant="secondary">
+                        Editar
+                      </EnlaceBoton>
+                      <Button $variant="danger" onClick={() => onBorrar(l)}>
+                        Borrar
+                      </Button>
+                    </>
+                  )}
+                </Acciones>
               </Td>
             </tr>
           ))}

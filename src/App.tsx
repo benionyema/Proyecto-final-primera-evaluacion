@@ -24,10 +24,10 @@ export default function App() {
             <Route path="/luchadores" element={<Luchadores />} />
             <Route path="/luchadores/nuevo" element={<LuchadorFormPage />} />
             <Route path="/luchadores/:id/editar" element={<LuchadorFormPage />} />
-            <Route path="/peleas" element={<h1>Peleas</h1>} />
+            <Route path="/peleas" element={<Peleas/>} />
             <Route path="/luchadores/:luchadorId/peleas/nueva" element={<PeleaFormPage />} />
             <Route path="/luchadores/:luchadorId/peleas/:peleaId/editar" element={<PeleaFormPage />} />
-            <Route path="/perfil" element={<h1>Perfil</h1>} />
+            <Route path="/perfil" element={<Perfil/>} />
           </Route>
         </Route>
 

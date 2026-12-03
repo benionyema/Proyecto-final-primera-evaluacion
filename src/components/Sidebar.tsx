@@ -14,7 +14,6 @@ const Menu = styled.nav`
   gap: ${({ theme }) => theme.spacing.xs};
 `;
 
-// NavLink añade la clase "active" automáticamente a la ruta actual
 const Enlace = styled(NavLink)`
   color: ${({ theme }) => theme.colors.textOnDark};
   text-decoration: none;

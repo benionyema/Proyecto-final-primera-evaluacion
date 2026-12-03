@@ -1,6 +1,7 @@
 import styled from '@emotion/styled';
 import { Link } from 'react-router-dom';
 import type { Theme } from '@emotion/react';
+import type { ResultadoPelea } from '../types';
 
 export const Card = styled.div`
   background: ${({ theme }) => theme.colors.surface};
@@ -78,7 +79,6 @@ export const Button = styled.button<{ $variant?: Variante }>`
   }
 `;
 
-// ── Cabecera de página ──
 export const Cabecera = styled.div`
   display: flex;
   justify-content: space-between;
@@ -97,7 +97,6 @@ export const Buscador = styled(Input)`
   max-width: 360px;
 `;
 
-// ── Botón que es un enlace (navega sin recargar) ──
 const colorVariante = (theme: Theme, variante: Variante) =>
   variante === 'danger'
     ? theme.colors.danger
@@ -106,7 +105,6 @@ const colorVariante = (theme: Theme, variante: Variante) =>
       : theme.colors.primary;
 
 export const EnlaceBoton = styled(Link, {
-  // No pasamos las props con "$" al <a> del DOM
   shouldForwardProp: (prop) => !prop.startsWith('$'),
 })<{ $variant?: Variante }>`
   display: inline-block;
@@ -167,7 +165,6 @@ export const Insignia = styled.span<{ $ok: boolean }>`
     $ok ? theme.colors.success : theme.colors.textLight};
 `;
 
-// ── Mensajes de estado (vacío, sin resultados) ──
 export const Aviso = styled.div`
   text-align: center;
   padding: ${({ theme }) => theme.spacing.xl};
@@ -188,4 +185,106 @@ export const Paginacion = styled.div`
   justify-content: center;
   gap: ${({ theme }) => theme.spacing.md};
   margin-top: ${({ theme }) => theme.spacing.md};
+`;
+
+export const Rejilla = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  column-gap: ${({ theme }) => theme.spacing.md};
+`;
+
+export const Ayuda = styled.span`
+  color: ${({ theme }) => theme.colors.textLight};
+  font-size: 0.8rem;
+`;
+
+export const FilaCheck = styled.label`
+  display: flex;
+  align-items: center;
+  gap: ${({ theme }) => theme.spacing.sm};
+  margin-bottom: ${({ theme }) => theme.spacing.md};
+  font-weight: 600;
+`;
+
+export const BotonesForm = styled.div`
+  display: flex;
+  gap: ${({ theme }) => theme.spacing.sm};
+  justify-content: flex-end;
+`;
+
+export const EnlaceVolver = styled(Link)`
+  display: inline-block;
+  margin-bottom: ${({ theme }) => theme.spacing.md};
+  color: ${({ theme }) => theme.colors.primary};
+`;
+
+export const Overlay = styled.div`
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: ${({ theme }) => theme.spacing.md};
+  z-index: 20; /* por encima de la Navbar (10) */
+`;
+
+export const Modal = styled.div`
+  background: ${({ theme }) => theme.colors.surface};
+  border-radius: ${({ theme }) => theme.radius.lg};
+  padding: ${({ theme }) => theme.spacing.xl};
+  width: 100%;
+  max-width: 420px;
+`;
+
+export const Select = styled.select<{ $invalid?: boolean }>`
+  width: 100%;
+  padding: ${({ theme }) => theme.spacing.sm} ${({ theme }) => theme.spacing.md};
+  border: 1px solid
+    ${({ theme, $invalid }) =>
+      $invalid ? theme.colors.danger : theme.colors.border};
+  border-radius: ${({ theme }) => theme.radius.md};
+  font-size: 1rem;
+  background: ${({ theme }) => theme.colors.surface};
+
+  &:focus {
+    outline: 2px solid ${({ theme }) => theme.colors.primary};
+  }
+`;
+
+export const InsigniaResultado = styled.span<{ $tipo: ResultadoPelea }>`
+  padding: 2px ${({ theme }) => theme.spacing.sm};
+  border-radius: ${({ theme }) => theme.radius.sm};
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: ${({ theme }) => theme.colors.textOnDark};
+  background: ${({ theme, $tipo }) =>
+    $tipo === 'Victoria'
+      ? theme.colors.success
+      : $tipo === 'Derrota'
+        ? theme.colors.danger
+        : theme.colors.textLight};
+`;
+
+export const Tarjetas = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: ${({ theme }) => theme.spacing.md};
+  margin: ${({ theme }) => theme.spacing.lg} 0;
+`;
+
+export const Tarjeta = styled.div`
+  background: ${({ theme }) => theme.colors.surface};
+  border: 1px solid ${({ theme }) => theme.colors.border};
+  border-radius: ${({ theme }) => theme.radius.lg};
+  padding: ${({ theme }) => theme.spacing.lg};
+  display: flex;
+  flex-direction: column;
+  gap: ${({ theme }) => theme.spacing.xs};
+`;
+
+export const Numero = styled.span`
+  font-size: 2rem;
+  font-weight: 800;
+  color: ${({ theme }) => theme.colors.primary};
 `;

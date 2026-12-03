@@ -11,7 +11,6 @@ export function esAdmin(usuario: Usuario | null): boolean {
   return usuario?.rol === 'admin';
 }
 
-/** ¿Puede editar o borrar este luchador? (misma regla que soloDuenio) */
 export function puedeModificarLuchador(
   luchador: Luchador,
   usuario: Usuario | null
@@ -20,9 +19,8 @@ export function puedeModificarLuchador(
   return esAdmin(usuario) || idDuenio(luchador) === usuario._id;
 }
 
-/** Nombre del creador para mostrarlo en tablas */
 export function nombreCreador(luchador: Luchador): string {
   const c = luchador.creadoPor;
-  if (!c) return '—'; // luchadores del seed, sin dueño
+  if (!c) return '—';
   return typeof c === 'string' ? c : c.nombre;
 }

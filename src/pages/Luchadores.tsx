@@ -1,6 +1,5 @@
 import { useCallback, useState } from 'react';
 import { useApi } from '../hooks/useApi';
-import ConfirmDialog from '../components/ConfirmDialog';
 import { useDebounce } from '../hooks/useDebounce';
 import { useGet } from '../hooks/useGet';
 import LuchadoresTabla from '../components/LuchadoresTabla';
@@ -33,25 +32,13 @@ export default function Luchadores() {
     setPaginaElegida({ termino: buscar, numero });
   }
 
-  const { del, loading: borrando } = useApi();
-  const [aBorrar, setABorrar] = useState<Luchador | null>(null);
+  const { del } = useApi();
   const [errorBorrado, setErrorBorrado] = useState<string | null>(null);
 
-  const cancelarBorrado = useCallback(() => {
-    setABorrar(null);
+  async function borrar(luchador: Luchador) {
     setErrorBorrado(null);
-  }, []);
-
-  function handleBorrar(luchador: Luchador) {
-    setErrorBorrado(null);
-    setABorrar(luchador);
-  }
-
-  async function confirmarBorrado() {
-    if (!aBorrar) return;
     try {
-      await del(`/luchadores/${aBorrar._id}`);
-      setABorrar(null);
+      await del(`/luchadores/${luchador._id}`);
       if (luchadores.length === 1 && pagina > 1) irAPagina(pagina - 1);
       else refetch();
     } catch (err) {
@@ -78,10 +65,8 @@ export default function Luchadores() {
         onChange={(e) => setTexto(e.target.value)}
       />
 
-      {error && (
-        <FormError role="alert" style={{ marginTop: 16 }}>
-          {error} <Button onClick={refetch}>Reintentar</Button>
-        </FormError>
+      {errorBorrado && (
+        <FormError role="alert">{errorBorrado}</FormError>
       )}
 
       {data === null && loading && <p>Cargando luchadores...</p>}
@@ -103,7 +88,7 @@ export default function Luchadores() {
               <LuchadoresTabla
                 luchadores={luchadores}
                 cargando={loading}
-                onBorrar={handleBorrar}
+                onBorrar={borrar}
               />
               <Paginacion>
                 <Button
@@ -128,16 +113,7 @@ export default function Luchadores() {
           )}
         </>
       )}
-      {aBorrar && (
-        <ConfirmDialog
-          titulo="¿Eliminar luchador?"
-          mensaje={`Se eliminará a «${aBorrar.nombre}» junto con sus peleas. Esta acción no se puede deshacer.`}
-          cargando={borrando}
-          error={errorBorrado}
-          onConfirmar={confirmarBorrado}
-          onCancelar={cancelarBorrado}
-        />
-      )}
+      
     </div>
   );
 }

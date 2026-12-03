@@ -7,7 +7,7 @@ export interface Pelea {
   rival: string;
   resultado: ResultadoPelea;
   metodo: string;
-  fecha: string; // ISO, ej: "2024-05-12T00:00:00.000Z"
+  fecha: string;
 }
 
 export interface RecordLuchador {
@@ -34,21 +34,21 @@ export interface Luchador {
   creadoPor?: CreadorRef | string | null;
 }
 
-/** Lo que enviamos al crear/editar: sin _id ni fechas automáticas */
 export type LuchadorInput = Omit<
   Luchador,
-  '_id' | 'createdAt' | 'updatedAt' | 'peleas'| 'creadoPor'
+  '_id' | 'createdAt' | 'updatedAt' | 'peleas' | 'creadoPor' | 'record'
 >;
 
-/** Lo que enviamos al crear/editar una pelea */
 export type PeleaInput = Omit<Pelea, '_id'>;
 
 export interface Usuario {
   _id: string;
   nombre: string;
   email: string;
-  avatar?: string; // opcional: si no existe, usaremos uno por defecto
+  avatar?: string;
   rol: 'user' | 'admin';
+  createdAt?: string;
+
 }
 
 export interface CreadorRef {

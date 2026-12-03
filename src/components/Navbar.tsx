@@ -55,7 +55,7 @@ export default function Navbar() {
 
   return (
     <Barra>
-      <Logo to="/">UFC App</Logo>
+      <Logo to="/">UFC Manager</Logo>
 
       {usuario && (
         <Derecha>
